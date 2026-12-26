@@ -1,0 +1,15 @@
+- [ ] Example:
+	- Suppose we now observe two random variables together instead of one.
+	- i.e. X: weather, Y: traffic
+	- Question: 
+		- Instead of "How surprising is today's weather?", 
+		- we ask "How surprising is today's weather and traffic together?"
+	- Each possible pair of outcomes has its own joint probability p(x, y):
+		-  (Sunny, Light Traffic) 
+		-  (Sunny, Heavy Traffic)
+		-  (Rainy, Light Traffic)
+		-  (Rainy, Heavy Traffic)
+	- If a particular combination is rare, it is more surprising.
+	- The pairs occur according to the joint distribution p(x, y); we average their surprise to get the joint entropy.
+- [ ] Upper bound: If the variables are independent, learning one tells you nothing about the other, so you need all the information from both.
+- [ ] Lower bound: If X completely determines Y, Y contributes no additional uncertainty. So the pair (X, Y) contains exactly the same information as X.

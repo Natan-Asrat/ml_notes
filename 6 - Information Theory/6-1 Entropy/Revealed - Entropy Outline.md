@@ -1,0 +1,19 @@
+- [ ] What does Entropy measure? uncertainty or lack of predictability
+- [ ] What is it used to define?
+- [ ] Examples:
+	- Example 1: Coin only lands Heads
+	- Example 2: Fair Coin
+	- Example 3: Lottery
+- [ ] Log to the base 2: bits
+	- A bit: corresponds to a binary decision
+	-  “How many yes/no questions do I need, on average, to identify the outcome?”
+	- Examples:
+		- Fair coin (1 bit): one binary question “Is it Heads?”
+		- 4 equally likely outcomes A, B, C, and D (2 bits):
+			- “Is it A or B”? if Yes, “Is it A”
+			- “Is it A or B”? if No, “Is it C”
+- [ ] Log to the base $e$: nats
+- [ ] Random variables' possible outcomes:
+	- Average the surprise over the many possible outcomes to get the Entropy.
+- [ ] If the distribution $p$ has high entropy, it will be hard to predict the value of each observation generated from distribution $p$.
+- [ ] If $p$ is a degenerate distribution with 0 entropy, then every observation will be the same.

@@ -1,0 +1,4 @@
+- [ ] The act of passing from sample data to generalizations, usually with calculated degrees of certainty: Inference
+	- "Bayesian" is used to refer to inference methods:
+		- that represent “degrees of certainty” using probability theory
+		- and which leverage Bayes’ rule to update the degree of certainty given data

@@ -1,0 +1,54 @@
+- [x] Tom Mitchell's Definition of ML:
+	-  ||A computer program is said to learn from experience E with respect to some class of tasks T, and performance measure P, if its performance at tasks in T, as measured by P, improves with experience E.||
+- [x] What is the task in supervised learning? ||task T is to learn a mapping f from inputs to outputs||
+	- [ ] Inputs: ||features or predictors||
+	- [ ] Outputs: ||label, target, or response||
+	- [ ] Training sets: ||input output pairs||
+- [x] Classification
+	- [x] Output space of a classification problem: ||a set of labels known as classes; unordered and mutually exclusive.||
+	- [x] Design matrix:
+		-  ||for small datasets||
+		-  ||rows: examples; columns: features||
+	- [x] Exploratory Data Analysis: ||should be done first||
+		-  ||to recognize patterns or outliers and noise in the data||
+	- [x] Decision Boundary: ||used by classifier that learns to divide data into regions||
+	- [ ] What does a loss function measure? ||measures the cost of a prediction error||
+	- [ ] What is Empirical Loss? ||average loss of the model across all training examples||
+	- [ ] What is Empirical Loss Minimization? ||finding parameters that minimize the average loss on the training set||
+	- [ ] Generalization?
+		-  ||Ultimate Objective||
+		-  ||minimize expected loss on unseen future data||
+	- [ ] To capture model uncertainty: ||predict probability distributions over the possible classes||
+	- [ ] Logits: ||unnormalized log probabilities||
+		-  ||used instead of forcing output of raw probabilities between 0 and 1||
+		-  ||then use softmax to make logits into probabilities||
+	- [ ] How do we define the loss? ||negative log of the true label’s probability||
+	- [ ] Negative Log Likelihood (NLL): ||average of the negative log probability on the entire training set||
+	- [ ] Maximum Likelihood Estimation: ||determining best parameters to minimize this loss||
+	- [ ] ||Logistic regression||:
+	    - special case where $f$ is ||an affine function||
+	    - parameters learned are ||bias and weights||
+	    - $f(x; \theta) = b + w^T x$
+- [x] Regression
+	- [ ] When should we implement regression? ||when we want to predict real-valued quantities instead of a class label||
+	- [ ] How do we define the loss? ||most commonly L2 loss||
+		-  ||L2 loss (quadratic loss)||
+		-  ||Mean squared error: empirical risk on L2||
+	- [ ] Output is usually ||a Gaussian with mean depending on the inputs to get the conditional probability distribution|| 
+		-  ||If variance is fixed, MSE is proportional to NLL; computing MLE reduces MSE||
+	- [ ] Simple Linear Regression: $f(x;\theta) = b + wx$
+		- 1D Data 
+	- [ ] Multiple Linar Regression: $f(x;\theta) = b + w_1x_1 + \dots + w_Dx_D = b + w^Tx$ 
+		- Multiple Inputs
+	- [ ] Polynomial Regression: ||creating a feature vector derived from the input and has a polynomial form|| 
+		-  ||linear function of the parameters||
+		-  ||non linear function of the original inputs x||
+	- [ ] To do the feature extraction automatically: ||Deep Neural Networks||
+		-  ||replaces a feature vector by a stack of nested functions||
+- [ ] Overfitting
+	- Overfitting: ||if the model fits the training data too closely||
+	-  Rewrite empirical risk to ||make it explicit which dataset the loss is being evaluated on (D_train)||
+	- Population Risk or Theoretical Expected Loss: ||if we had access to the true but unknown distribution to generate the training set||
+		- Generalization gap: ||difference between population risk and empirical risk||
+		- Will use a ||test set|| to approximate the population risk using the ||test risk||.
+		- Might need a ||third partition (validation set)|| for model selection.

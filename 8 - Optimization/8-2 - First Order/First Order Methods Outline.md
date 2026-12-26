@@ -1,0 +1,50 @@
+- [ ] What are first order methods?
+	-  ||they are iterative optimization methods that leverage first-order derivatives of the objective function||
+	-  ||they compute which direction points “downhill” but ignore the curvature information||
+	-  ||they require the user specifying a starting|| point $\theta_0$
+	-  At each iteration $t$, ||perform an update|| $\theta_{t+1} = \theta_t + \eta_t d_t$
+		- $\eta_t$ is known as ||the step size or learning rate||
+		- $d_t$ is a ||descent direction (i.e. the negative of the gradient|| $g_t = \left. \nabla_\theta \mathcal{L}(\theta) \right|_{\theta_t}$
+		-  ||update steps continue until the method reaches a stationary point, where the gradient is zero.||
+- [ ] Descent Direction
+	- $d$ is a descent direction if there is 
+		-  ||a small enough (but nonzero) amount|| $\eta$
+		-  ||we can move in direction|| $d$
+		- and be guaranteed ||to decrease the function value||
+	- we ||require that||
+		-  ||there exists|| $\eta_{\text{max}} > 0$ 
+		-  ||such that|| $\mathcal{L}(\theta + \eta d) <  \mathcal{L} (\theta)$
+		-  ||for all|| $0 < \eta < \eta_{\text{max}}$
+- [ ]  ||Learning rate schedule: the sequence of|| step sizes $\{ \eta_t \}$
+	-  ||Constant step size:||
+		- $\eta_t = \eta$
+		- If it is too large, ||the method may fail to converge||
+		- if it is too small, ||the method will converge but very slowly||
+		- in some cases, ||we can derive a theoretical upper bound on the maximum step size we can use:||
+			-  ||i.e. for a loss function of a quadratic form:|| $\mathcal{L}(\theta) = \frac{1}{2}\theta^\top \mathbf{A} \theta + b^\top \theta + c$
+			- with $\mathbf{A} \succeq 0$
+			- steepest descent will ||have global convergence iff||
+			- the ||step size satisfies|| $\eta < \frac{2}{\lambda_{\text{max}}(\mathbf{A})}$
+			- where $\lambda_{\text{max}}(\mathbf{A})$ is ||the largest eigenvalue|| of $\mathbf{A}$
+		- generally, setting $\eta < 2 / L$, where $L$ is ||the Lipschitz constant of the gradient ensures convergence.||
+	-  ||Line Search||
+		- optimal step size can be found by ||finding the value that maximally decreases the objective along the chosen direction by solving the 1d minimization problem:||
+		- $\eta_t = \underset{\eta > 0}{\operatorname{argmin}} \ \phi_t(\eta) = \underset{\eta > 0}{\operatorname{argmin}} \ \mathcal{L}(\theta_t + \eta d_t)$
+		- we are searching ||along the line defined by|| $d_t$
+		- originally $\mathcal{L}(\theta)$ might have ||millions of parameters. But now we restrict ourselves|| to $\theta_t + \eta d_t$. The only ||unknown|| is $\eta$
+		-  ||using the optimal step size is known as exact line search.|| It is not usually necessary to be so precise.
+		- the ||Armijo backtracking method||, tries to ensure ||sufficient reduction in the|| objective function without ||spending too much time trying to solve for line search’s equation.||
+- [ ] Convergence rates
+	-  suppose ||gradient descent produces|| $\theta_0, \theta_1, \theta_2, \dots$ and ||eventually approaches an optimum|| $\theta_\ast$
+	- the ||corresponding losses|| are $\mathcal{L}(\theta_0),\mathcal{L}(\theta_1), \mathcal{L}(\theta_2), \dots$ at ||the optimum, the loss|| is $\mathcal{L}(\theta_\ast)$
+	- a natural measure of ||how far we are from the optimum is the loss gap:|| $\mathcal{L}(\theta_t) - \mathcal{L}(\theta_\ast)$
+	- we want to find ||optimization algorithms that converge quickly to an optimum||
+	- for certain ||convex problems, with a gradient with bounded Lipschitz constant:||
+		- gradient descent ||converges at a linear rate||
+		-  ||there exists a number|| $0 < \mu < 1$ such that
+		- $\lvert \mathcal{L}(\theta_{t+1}) - \mathcal{L}(\theta_{\ast}) \rvert \le \mu \lvert \mathcal{L}(\theta_{t}) - \mathcal{L}(\theta_{\ast}) \rvert$
+		- here, $\mu$ is ||called the rate of convergence||
+		- for some ||simple problems, we can derive the convergence rate explicitly
+- [ ] Momentum Methods
+	- if the gradients keep pointing in the same direction, their effects accumulate and optimization speeds up
+	- If the gradient suddenly changes direction, the previous momentum resists the sudden change

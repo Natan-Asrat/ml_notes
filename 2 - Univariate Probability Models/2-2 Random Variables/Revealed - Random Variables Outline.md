@@ -1,0 +1,42 @@
+- [ ] Unknown quantity of interest: X
+	- Value of X is unknown or could change 
+	- We call X a random variable
+	- The set of all possible values of X is: sample space or state space
+		- Finite or countably infinite sample space: X is a discrete random variable
+		- If X is a real valued quantity: X is a continuous random variable
+	- Event: a set of outcomes from a given sample space
+- [ ] Define the Joint Distribution of two random variables using:
+	- $p(x, y) = p(X=x, Y=y)$.
+	- If both variables have finite cardinality: we can represent the joint distribution as a table.
+		- The entries sum to 1.
+	- For independent variables: the joint becomes the product of the marginals.
+	- The marginal, given a joint distribution: $p(X = x) = \sum_y p (X=x, Y=y)$
+		- we are summing over all possible states of $Y$
+		- sometimes called the sum rule or the rule of total probability.
+	- Conditional Distribution: $p(Y=y \mid X=x) = \frac{p(X=x, Y=y)}{p(X=x)}$
+	- Rearrange to get: $p(x,y) = p(x)p(y \mid x)$
+		- called the product rule 
+		- chain rule of probability for $D$ number of variables: $p(x_1:D) = p(x_1)p(x_2 \mid x_1)p(x_3 \mid x_1,x_2)p(x_4 \mid x_1,x_2,x_3) \dots p(x_D \mid x_1:D−1)$
+- [ ] If the influence of a variable on another is mediated via other variables rather than being direct:
+	- $X$ and $Y$ are conditionally independent (CI) given $Z$
+	- conditional joint can be written as a product of conditional marginals:
+	- $X \perp Y \mid Z \iff p(X, Y \mid Z) = p(X \mid Z)p(Y \mid Z)$ 
+- [ ] Moments of a distribution:
+	- Mean or expected value:
+		- often denoted by $\mu$
+		- for continuous rv’s: $\mathbb{E}\left[X\right]\triangleq \int_{\mathcal{X}}xp(x)dx$
+			- If the integral is not finite, the mean is not defined;
+		- for discrete rv’s: $\mathbb{E}\left[X\right]\triangleq \sum_{x\in\mathcal{X}}xp(x)$
+		- for a set of rv’s, the expectation of their sums: $\mathbb{E} \left[\sum_{i=1}^nX_i\right] = \sum_{i=1}^n \mathbb{E} \left[X_i\right]$
+		- for independent set of rv’s, the expectation of their product: $\mathbb{E} \left[\prod_{i=1}^nX_i\right] = \prod_{i=1}^n \mathbb{E} \left[X_i\right]$
+	- Variance:
+		- a measure of the “spread” of a distribution,
+		- often denoted by $\sigma^2$.
+		- defined as: $\mathbb{V} \left[ X \right] \triangleq \mathbb{E} \left[ (X - \mu)^2 \right] = \int(x-\mu)^2p(x)d(x) = \mathbb{E}\left[X^2\right] - \mu^2$
+		- we can derive this useful result: $\mathbb{E}\left[X^2\right] = \sigma^2 + \mu^2$
+		- variance of a shifted and scaled version of a random variable: $\mathbb{V} \left[ aX + b \right] = a^2 \mathbb{V} \left[X\right]$
+		- for a set of $n$ independent random variables,
+			- variance of their sum: $\mathbb{V} \left[\sum_{i=1}^nX_i\right] = \sum_{i=1}^n \mathbb{V} \left[X_i\right]$
+			- variance of their product: $\mathbb{V} \left[\prod_{i=1}^nX_i\right] = \prod_i(\sigma_i^2 + \mu_i^2) - \prod_i(\mu_i^2)$
+	- Mode:
+		- the value with the highest probability mass or probability density.

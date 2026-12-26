@@ -1,0 +1,16 @@
+- [ ] Until now, entropy measured the uncertainty of a random variable before observing anything.
+- [ ] Now suppose ||someone reveals the value of another variable.||
+- [ ] Question: || "How much uncertainty remains?" ||
+- [ ] Example:
+	-  ||X: Weather, Y: Traffic||
+	-  ||Before leaving home, you are uncertain about today's traffic.||
+	-  ||Someone tells you: "Today is rainy." ||
+	-  ||Your uncertainty about traffic may decrease.||
+- [ ] After observing || X=x, our uncertainty is no longer described by p(y) ; it’s now described as a conditional probability || p(y | x)
+- [ ] Each possible value ||of X generally|| produces a different ||conditional distribution for Y||, and therefore, produces ||a different conditional entropy.||
+	- The final conditional entropy is ||the average of these values.||
+- [ ] If ||Y is completely|| determined ||by X, once|| we know ||X, there is no uncertainty left.||
+	-  || i.e. Celsius and Fahrenheit: knowing Celsius determines Fahrenheit exactly. ||
+- [ ] If ||X and Y are independent||, then ||observing X gives no information about Y||, so ||the uncertainty doesn’t change.||
+	-  || i.e. Weather and Tossing a Coin||
+- [ ] Since ||observing information can only|| eliminate possibilities, it ||can never make us more uncertain||

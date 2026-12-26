@@ -1,0 +1,33 @@
+- [ ] What is the task in unsupervised learning? 
+	-  ||make sense of the data where we only observe inputs|| 
+- [ ] Clustering
+	- [ ] Problem: ||finding clusters in data||
+	- [ ] Goal: ||partition the input into regions that contain similar points||
+- [ ] Discovering latent factors
+	- [ ] Assumption: ||observed data is driven by a smaller set of hidden concepts called latent variables||
+	- [ ] Example:
+		- [ ]  ||High dimensional video of a person’s 3D face: x, millions of pixels||
+		- [ ]  ||Person has: a few facial muscles (z)||
+		- [ ]  ||Finding z captures the essence of the video in a fraction of the size||
+		- [ ]  ||Nature chooses latent factors (z_n) first from a simple prior distribution||
+		- [ ]  ||Those factors generate our observed data x_n through some likelihood function p(x_n given z_n)||
+		- [ ]  ||For linear model: x_n is a linear transformation of z_n + some added Gaussian noise (0 mean and a given covariance matrix)||
+		- [ ]  ||Replace the linear mapping with a deep neural network (the decoder) since world is rarely linear.||
+		- [ ]  ||Estimating params of the model is hard since we don’t know z, so we solve this using Variational Autoencoder.||
+		    -  ||VAE uses a second neural network (the encoder) that learns to guess the latent variables directly from the inputs x.||
+- [ ] Self supervised learning
+	- [ ] Approach:
+		- [ ]  ||create proxy supervised tasks from unlabeled data;||
+		- [ ]  ||the training targets are automatically extracted from the raw data itself.||
+	- [ ] What we care about: ||the high-quality, reusable feature representations the model is forced to develop in order to solve that task.||
+- [ ] Evaluating unsupervised learning
+	- [ ] Why is it hard? ||because there are no correct labels ("ground truth") to compare the results against.||
+	- [ ] Main Approaches:
+		- [ ] Density Estimation (Assigning Probabilities):
+		    - uses ||brand-new, unseen test data.||
+		    - measure ||how surprised the model is.||
+		    - calculate using ||NLL||
+		- [ ] Downstream Performance (Sample Efficiency):
+		    - use the ||features the model learned ||as the inputs for a **supervised** task (like classification).
+		- [ ] Interpretability:
+		    - model should explain why the data looks the way it does by uncovering its true, underlying structure.

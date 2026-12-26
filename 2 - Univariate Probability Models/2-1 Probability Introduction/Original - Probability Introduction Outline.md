@@ -1,0 +1,34 @@
+- [ ] Probability:
+	- Frequentist interpretation:
+		-  ||represent long run frequencies of events that can happen multiple times.||
+	- Bayesian interpretation: 
+		-  ||used to quantify our uncertainty or ignorance about something; ||
+		-  ||fundamentally related to information rather than repeated trials;||
+	    -  ||can be used to model our uncertainty about one-off events that do not have long term frequencies.||
+- [ ] Types of Uncertainty:
+	- Epistemic uncertainty ( ||Model uncertainty|| ):
+		-  ||due to our ignorance of the underlying hidden causes or mechanism generating our data.||
+	- Aleatoric uncertainty ( ||Data uncertainty|| ):
+		-  ||arises from intrinsic variability, which cannot be reduced even if we collect more data.||
+- [ ] Event ($A$): ||some state of the world that either holds or does not hold.||
+	-  ||“it will rain tomorrow”,||
+	-  ||“the label is $y = 0$",||
+- [ ] Expression $\text{Pr}(A)$:
+	-  ||probability with which you believe event $A$ is true||
+	-  ||or the long run fraction of times that $A$ will occur||
+- [ ] Joint probability of events $A$ and $B$ both happening:
+    -  || $\text{Pr}(A \wedge B) = \text{Pr}(A, B)$ ||
+    - If $A$ and $B$ are independent events:
+        -  || $\text{Pr}(A,B) = \text{Pr}(A)\text{Pr}(B)$ ||
+- [ ] Probability of event $A$ or $B$ happening:
+    -  || $\text{Pr}(A \lor B) = \text{Pr}(A) + \text{Pr}(B) - \text{Pr}(A \wedge B)$ ||
+    - If the events are mutually exclusive (cannot happen at the same time):
+        -  || $\text{Pr}(A \lor B) = \text{Pr}(A) + \text{Pr}(B)$ ||
+- [ ] Conditional probability of event $B$ happening given that $A$ has occurred:
+    -  || $\text{Pr}(B \mid A) \triangleq \frac{\text{Pr}(A, B) }{\text{Pr}(A)}$ ||
+    - Not defined if || $\text{Pr}(A) = 0$, since we cannot condition on an impossible event. ||
+- [ ] Event $A$ is independent of event $B$ if:
+    -  || $\text{Pr}(A,B) = \text{Pr}(A)\text{Pr}(B)$ ||
+- [ ] Events $A$ and $B$ are conditionally independent given event $C$ if:
+    -  || $\text{Pr}(A,B \mid C) = \text{Pr}(A \mid C) Pr(B \mid C)$ ||
+    - written as ||  $A \perp {B \mid C}$ ||

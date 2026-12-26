@@ -1,0 +1,34 @@
+- [ ] In Machine Learning, the core problem is 
+	-  parameter estimation (aka model fitting)
+	- It also requires solving an optimization problem where we try to find the values for a set of variables that minimize a scalar valued loss function or cost function.
+	- If we want to maximize a score function or reward function, we can equivalently minimize it's negative.
+	- Objective function refers generically to a function we want to maximize or minimize.
+		- A solver is an algorithm that can find an optimum of an objective function.
+- [ ] If an algorithm is guaranteed to converge to a stationary point from any starting point, it is called globally convergent.
+	- This does not mean that it will converge to a global optimum; it just means it will converge to some stationary point.
+- [ ] Conditions that characterize a local optima for continuous twice differentiable functions:
+	- Necessary condition: the gradient must be 0 and the Hessian must be positive semi-definite.
+	- Sufficient condition: if the gradient is 0 and the Hessian is positive definite, then it is a local optimum.
+- [ ] For unconstrained optimization: the task is to find any value in the parameter space that minimizes the loss.
+- [ ] Often, we have a set of constraints:
+	- Partition the set of constraints into inequality constraints and equality constraints.
+	- Feasible set: subset of the parameter space that satisfies the constraints
+	- The addition of constraints can change the number of optima of a function.
+	- If we add too many constraints: feasible set may become empty.
+		- Task of finding any point in the feasible set regardless of its cost: feasibility problem.
+- [ ] Common strategy for solving constrained problems:
+	-  create penalty terms that measure how much we violate each constraint.
+	-  add these terms to the objective and solve an unconstrained optimization problem.
+	-  Lagrangian is a special case of such a combined objective.
+- [ ] Convex optimization:
+	- requires the objective to be a convex function defined over a convex set.
+	- every local minimum is also a global minimum.
+	- many models are designed so that their training objectives are convex.
+	- Convex function: its epigraph (the set of points above the function) defines a convex set.
+- [ ] Characterization of Convex Functions:
+	- Intuitively, a convex function is shaped like a bowl.
+	- For a function f that maps a vector to a scalar and is twice differentiable over its domain:
+		- f is convex iff its Hessian is positive semi definite for all x in the domain
+		- f is strictly convex if the Hessian is positive definite.
+- [ ] Strongly Convex Functions:
+	- A strongly convex function is also strictly convex, but not vice versa.
